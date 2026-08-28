@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: <your-username>/linksweep@v1
+      - uses: medpks/linksweep@v1
 ```
 
 ## Inputs
@@ -46,7 +46,7 @@ jobs:
 ## Example: ignoring flaky or local-only links
 
 ```yaml
-- uses: <your-username>/linksweep@v1
+- uses: medpks/linksweep@v1
   with:
     path: 'docs/**/*.md'
     ignore: 'localhost,internal\.example\.com'
