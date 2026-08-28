@@ -1,0 +1,16 @@
+name: Demo link check
+
+on:
+  pull_request:
+    paths:
+      - 'demo.md'
+
+jobs:
+  check-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run LinkSweep on demo.md
+        uses: ./
+        with:
+          path: 'demo.md'
