@@ -1,0 +1,41 @@
+name: 'LinkSweep'
+description: 'Fast, zero-dependency dead-link checker for Markdown files. No npm install, no Docker build — pure Python stdlib.'
+author: 'linksweep'
+branding:
+  icon: 'link-2'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Glob pattern (relative to repo root) for markdown files to scan'
+    required: false
+    default: '**/*.md'
+  ignore:
+    description: 'Comma-separated list of regex patterns; matching URLs are skipped'
+    required: false
+    default: ''
+  timeout:
+    description: 'Per-request timeout in seconds for external links'
+    required: false
+    default: '5'
+  workers:
+    description: 'Number of concurrent workers for external link checks'
+    required: false
+    default: '8'
+  fail-on-error:
+    description: 'Whether the action should fail when broken links are found'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run LinkSweep
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/linksweep.py" \
+          --path "${{ inputs.path }}" \
+          --ignore "${{ inputs.ignore }}" \
+          --timeout "${{ inputs.timeout }}" \
+          --workers "${{ inputs.workers }}" \
+          --fail-on-error "${{ inputs.fail-on-error }}"

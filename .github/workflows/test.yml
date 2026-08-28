@@ -1,0 +1,37 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: good.md must pass
+        run: python3 linksweep.py --path "tests/good.md"
+
+      - name: bad.md must be reported as broken
+        run: |
+          if python3 linksweep.py --path "tests/bad.md"; then
+            echo "Expected linksweep to fail on tests/bad.md, but it passed."
+            exit 1
+          fi
+          echo "Confirmed: bad.md correctly reported as broken."
+
+      - name: ignore patterns must suppress matching URLs
+        run: |
+          python3 linksweep.py --path "tests/bad.md" \
+            --ignore "does-not-exist,no-such-heading,this-domain-should-not-exist" \
+            --fail-on-error true
+
+  dogfood:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check this repo's own README
+        uses: ./
+        with:
+          path: 'README.md'
